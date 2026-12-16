@@ -66,16 +66,19 @@ if ("requestIdleCallback" in window) {
   }));
 }
 
-// Mobile menu
+// Mobile menu (full screen, button turns into an X)
 const menu = document.getElementById("menu");
 const menuBtn = document.getElementById("menu-btn");
 function setMenu(open) {
   menu.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", open);
+  document.documentElement.classList.toggle("menu-open", open);
 }
 menuBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(!menu.classList.contains("open")); });
 document.addEventListener("click", e => { if (!menu.contains(e.target)) setMenu(false); });
 menu.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+window.matchMedia("(min-width: 761px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 
 // Language switch (English / Tamil)
 function setLanguage(lang) {
